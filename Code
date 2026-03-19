@@ -1,0 +1,137 @@
+#начало программы
+#иницализируем массив
+#перебираем правую границу
+#перебираем элементы до текущей правой границы
+#если текущей элемент больше следующего то поменять их местами
+#конец программы
+
+#начало программы
+#иницализируем массив
+#перебираем левые границы
+#перебираем элементы от текущей левой границы
+#если текущей элемент меньше минимума меняем значения минимума на значение элемента
+#меняем минимальный элемент и элемент стоящий на текущей левой границы 
+#конец программы
+
+
+#начало программы
+#иницализируем граф
+#создаем пустой массив ответ
+#dfs(u)
+#   берем какую то вершину u
+#   помечаем ее как посещенную
+#   запускаем функцию dfs от смежной непосещенной вершины
+#   когда возвращаемся к этой вершине добовляем ее в массив ответ
+#перебираем все вершины если вершина не посещенна то запускаем dfs
+#переворачиваем массив ответ
+#конец программы
+
+import random
+
+
+def ckeak_int(n, l, r):
+    if (not n.isdigit() or not l.isdigit() or not r.isdigit()):
+        print("ошибка")
+        exit(0)
+
+def bubble(n, l ,r, flag):
+    if (flag):
+        a = [random.randint(l, r) for i in range(n)]
+    else:
+        a = list(map(int, input().split()))
+    for i in range(n):
+        for j in range(n-i-1):
+            if (a[j] > a[j+1]):
+                a[j], a[j+1] = a[j+1], a[j]
+    print(*a)
+def select(n, l, r, flag):
+    if (flag):
+        a = [random.randint(l, r) for i in range(n)]
+    else:
+        a = list(map(int, input().split()))
+    for i in range(n):
+        mn = [-1, -1]
+        for j in range(i, n):
+            if (mn[0] == -1 or mn[0] > a[j]):
+                mn = [a[j], j]
+        a[i], a[mn[1]] = a[mn[1]], a[i]
+    print(*a)
+def top(n, m, flag):
+    def cheack(v, used):
+        used[v] = 1
+        for u in g[v]:
+            if (used[u] == 1):
+                print("это не dag")
+                exit(0)
+        for u in g[v]:
+            if (used[u] == 0):
+                cheack(u, used)
+        used[v] = 2
+
+    def dfs(v, used):
+        used[v] = True
+        for u in g[v]:
+            if (not used[u]):
+                dfs(u, used)
+        l.append(v)
+    g = [[] for _ in range(n)]
+    for _ in range(m):
+        v, u = map(int, input().split())
+        g[v].append(u)
+    use = [0] * n
+    for i in range(n):
+        if (use[i] == 0):
+            cheack(i, use)
+    used = [False] * n
+    l = []
+    for i in range(n):
+        if not used[i]:
+            dfs(i, used)
+    l.reverse()
+    print(*l)
+
+typ = input("введите режим работы 1 или 2. 1 - режим Демонстративный, 2 - Интерактивный ")
+if (not typ in ["1", "2"]):
+    print("ошибка")
+    exit(0)
+typ = int(typ)
+if (typ == 1):
+    type_of_sort = input("1 - bubble, 2 - select, 3 - top ")
+    if (not type_of_sort.isdigit()):
+        print("ошибка")
+        exit(0)
+    type_of_sort = int(type_of_sort)
+    match type_of_sort:
+        case 1:
+            bubble(10, 0, 1000, True)
+        case 2:
+            select(10, 0, 1000, True)
+        case 3:
+            top(10, 10, True)
+if (typ == 2):
+    while (True):
+        type_of_sort = input("1 - bubble, 2 - select, 3 - top, 0 - exit ")
+        if not (type_of_sort in (['1', '2', '3', '0'])):
+            print("ошибка")
+            continue
+        type_of_sort = int(type_of_sort)
+        match type_of_sort:
+            case 0:
+                break
+            case 1:
+                n = input()
+                l = input()
+                r = input()
+                ckeak_int(n, l, r)
+                bubble(int(n), int(l), int(r), False)
+            case 2:
+                n = input()
+                l = input()
+                r = input()
+                ckeak_int(n, l, r)
+                select(int(n), int(l), int(r), False)
+            case 3:
+                n = input()
+                m = input()
+                ckeak_int(n, m, 0)
+                top(int(n), int(m), False)
